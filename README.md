@@ -20,7 +20,8 @@ Dieses Userscript gibt jedem Browser-Tab ein eigenes Favicon (Emoji oder eigenes
 3. Den Beispieltext im Editor komplett löschen.
 4. Datei favicon-pro-tab.user.js mit dem Editor öffnen, alles kopieren und einfügen.
 5. Mit Strg + S speichern.
-6. Eine Webseite neu laden. Oben rechts erscheint ein runder Knopf mit 1️⃣.
+6.  User-Scripte im Addon einschalten!
+7. Eine Webseite neu laden. Oben rechts erscheint ein runder Knopf mit 1️⃣.
 
 ## Bedienung
 1. Auf den runden Knopf klicken.
