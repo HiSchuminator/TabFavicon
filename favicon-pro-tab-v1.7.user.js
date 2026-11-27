@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Favicon per Emoji oder Logo pro Tab v1.7
 // @namespace    https://example.local/
-// @version      1.7.0
-// @description  Emoji oder Logo als Favicon pro Tab. v1.7: keine Endlosschleife mehr, Tab-Identität über Domainwechsel hinweg (GM_getTab), nur Top-Frame, Logos werden auf 64x64 verkleinert, Emoji als PNG.
+// @version      1.7.1
+// @description  Emoji oder Logo als Favicon pro Tab. v1.7: keine Endlosschleife mehr, Tab-Identität über Domainwechsel hinweg (GM_getTab), nur Top-Frame, Logos auf 64x64, Emoji als PNG, Oberfläche im Shadow-DOM.
 // @match        *://*/*
 // @noframes
 // @grant        GM_getValue
@@ -26,6 +26,7 @@
     const BUTTON_ID = 'tab-favicon-button-debug';
     const PANEL_ID = 'tab-favicon-panel-debug';
     const BAR_ID = 'tab-favicon-color-bar-debug';
+    const HOST_ID = 'tab-favicon-shadow-host';
     const RECENT_LIMIT = 24;
     const PINNED_LIMIT = 12;
     const PINNED_LOGO_LIMIT = 6;
@@ -121,6 +122,21 @@
 
     function ensureHead() {
         return document.head || document.getElementsByTagName('head')[0] || document.documentElement;
+    }
+
+    // Button, Panel und Farbleiste liegen in einem Shadow-DOM: Seiten-CSS und Seiten-Skripte stören sie nicht.
+    let shadowRoot = null;
+    function getShadow() {
+        if (shadowRoot && shadowRoot.host.isConnected) return shadowRoot;
+        let host = document.getElementById(HOST_ID);
+        if (!host) {
+            host = document.createElement('div');
+            host.id = HOST_ID;
+            host.style.cssText = 'all:initial;position:fixed;top:0;left:0;width:0;height:0;z-index:2147483647;';
+            (document.body || document.documentElement).appendChild(host);
+        }
+        shadowRoot = host.shadowRoot || host.attachShadow({ mode: 'open' });
+        return shadowRoot;
     }
 
     function firstGrapheme(text) {
@@ -308,6 +324,7 @@
         if (heartbeat) clearInterval(heartbeat);
         heartbeat = setInterval(() => {
             watchHead();
+            createButton();
             if (getCurrentFaviconHref()) enforceFavicon();
         }, 10000);
     }
@@ -468,12 +485,12 @@
     /* ---------- Farbleiste & Button ---------- */
 
     function ensureColorBar() {
-        let bar = document.getElementById(BAR_ID);
+        let bar = getShadow().getElementById(BAR_ID);
         if (!bar) {
             bar = document.createElement('div');
             bar.id = BAR_ID;
             bar.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:3px;z-index:2147483646;pointer-events:none;display:none;box-shadow:0 0 8px rgba(0,0,0,0.18);';
-            (document.body || document.documentElement).appendChild(bar);
+            getShadow().appendChild(bar);
         }
         return bar;
     }
@@ -489,7 +506,7 @@
     }
 
     function updateButton() {
-        const button = document.getElementById(BUTTON_ID);
+        const button = getShadow().getElementById(BUTTON_ID);
         if (!button) return;
         if (currentState.mode === 'emoji' && currentState.emoji) button.textContent = currentState.emoji;
         else if (currentState.mode === 'image' && currentState.imageData) button.textContent = '🖼️';
@@ -587,18 +604,18 @@
     /* ---------- Panel ---------- */
 
     function closePanel() {
-        const panel = document.getElementById(PANEL_ID);
+        const panel = getShadow().getElementById(PANEL_ID);
         if (panel) panel.remove();
         document.removeEventListener('mousedown', handleOutside, true);
         document.removeEventListener('keydown', handleEsc, true);
     }
 
     function handleOutside(event) {
-        const panel = document.getElementById(PANEL_ID);
-        const button = document.getElementById(BUTTON_ID);
+        const panel = getShadow().getElementById(PANEL_ID);
         if (!panel) return;
-        if (panel.contains(event.target)) return;
-        if (button && button.contains(event.target)) return;
+        const path = event.composedPath ? event.composedPath() : [];
+        const button = getShadow().getElementById(BUTTON_ID);
+        if (path.includes(panel) || (button && path.includes(button))) return;
         closePanel();
     }
 
@@ -755,7 +772,7 @@
 
     function openPanel() {
         closePanel();
-        const button = document.getElementById(BUTTON_ID);
+        const button = getShadow().getElementById(BUTTON_ID);
         if (!button) return;
         const rect = button.getBoundingClientRect();
         const panel = document.createElement('div');
@@ -852,7 +869,7 @@
 
         actions.append(applyBtn, resetBtn);
         panel.append(topLine, title, info, input, uploadLabel, pinLogoBtn, pinnedWrap, recentWrap, logoWrap, actions);
-        document.body.appendChild(panel);
+        getShadow().appendChild(panel);
 
         const left = Math.max(8, Math.min(rect.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8));
         const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - panel.offsetHeight - 8));
@@ -874,7 +891,7 @@
     }
 
     function createButton() {
-        if (document.getElementById(BUTTON_ID)) return;
+        if (getShadow().getElementById(BUTTON_ID)) return;
         const button = document.createElement('button');
         button.id = BUTTON_ID;
         button.type = 'button';
@@ -919,7 +936,7 @@
             event.preventDefault();
             event.stopPropagation();
             if (wasDrag) return;
-            const panel = document.getElementById(PANEL_ID);
+            const panel = getShadow().getElementById(PANEL_ID);
             if (panel) closePanel(); else openPanel();
         });
 
@@ -928,7 +945,7 @@
             button.style.cursor = 'grab';
         });
 
-        document.body.appendChild(button);
+        getShadow().appendChild(button);
         updateButton();
     }
 

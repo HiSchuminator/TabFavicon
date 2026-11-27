@@ -51,9 +51,11 @@ Diese Version baut auf dem Stand 1.6.9 (Pins, Logozeile, Vererbung) auf und ist 
 - Eingabefeld erkennt auch Flaggen und zusammengesetzte Emojis.
 - Parallele Tabs überschreiben sich beim Speichern nicht mehr; alte Einträge werden nach 30 Tagen (Tabs) bzw. 90 Tagen (URLs) gelöscht.
 - Vererbung per Mittelklick funktioniert auch bei Weiterleitungen.
+- 1.7.1: Knopf, Fenster und Farbleiste liegen in einem Shadow-DOM, Webseiten-Stile und -Skripte beeinflussen sie nicht mehr.
 - Hinweis Comet: In den Erweiterungsdetails von Tampermonkey muss "Benutzerskripte zulassen" aktiviert sein.
 
 ## Versionshistorie
+- 1.7.1: Shadow-DOM für Knopf, Fenster und Farbleiste
 - 1.7.0: Siehe oben (neue Datei favicon-pro-tab-v1.7.user.js, Basis 1.6.9)
 - 1.9.1: Fehlerbehebungen (siehe oben), Paket mit Anleitung
 - 1.9: Debug-Stand mit Vererbung, Fensterinfo und Standard-Startnummer
