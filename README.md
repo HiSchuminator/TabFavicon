@@ -52,9 +52,11 @@ Diese Version baut auf dem Stand 1.6.9 (Pins, Logozeile, Vererbung) auf. Sie ers
 - Parallele Tabs überschreiben sich beim Speichern nicht mehr; alte Einträge werden nach 30 Tagen (Tabs) bzw. 90 Tagen (URLs) gelöscht.
 - Vererbung per Mittelklick funktioniert auch bei Weiterleitungen.
 - 1.7.1: Knopf, Fenster und Farbleiste liegen in einem Shadow-DOM, Webseiten-Stile und -Skripte beeinflussen sie nicht mehr.
+- 1.7.2: Neuer Knopf "Zurücksetzen und Seite neu laden" (Panel und Tampermonkey-Menü): entfernt Emoji/Logo und lädt die Seite neu, sodass der Tab wieder mit dem Original-Favicon startet.
 - Hinweis Comet: In den Erweiterungsdetails von Tampermonkey muss "Benutzerskripte zulassen" aktiviert sein.
 
 ## Versionshistorie
+- 1.7.2: Zurücksetzen mit Neuladen der Seite
 - 1.7.1: Shadow-DOM für Knopf, Fenster und Farbleiste
 - 1.7.0: Siehe oben (Datei favicon-pro-tab.user.js, Basis 1.6.9)
 - 1.9.1: Fehlerbehebungen (siehe oben), Paket mit Anleitung

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Favicon per Emoji oder Logo pro Tab v1.7
 // @namespace    https://example.local/
-// @version      1.7.1
+// @version      1.7.2
 // @description  Emoji oder Logo als Favicon pro Tab. v1.7: keine Endlosschleife mehr, Tab-Identität über Domainwechsel hinweg (GM_getTab), nur Top-Frame, Logos auf 64x64, Emoji als PNG, Oberfläche im Shadow-DOM.
 // @match        *://*/*
 // @noframes
@@ -868,7 +868,15 @@
         });
 
         actions.append(applyBtn, resetBtn);
-        panel.append(topLine, title, info, input, uploadLabel, pinLogoBtn, pinnedWrap, recentWrap, logoWrap, actions);
+
+        const reloadBtn = document.createElement('button');
+        reloadBtn.type = 'button';
+        reloadBtn.textContent = 'Zurücksetzen und Seite neu laden';
+        reloadBtn.title = 'Entfernt das eigene Favicon und lädt die Seite neu, damit der Tab wieder mit dem Original-Favicon startet.';
+        reloadBtn.style.cssText = 'width:100%;margin-top:8px;padding:8px;border:0;border-radius:8px;background:#7a3b1f;color:#fff;cursor:pointer;';
+        reloadBtn.addEventListener('click', resetAndReload);
+
+        panel.append(topLine, title, info, input, uploadLabel, pinLogoBtn, pinnedWrap, recentWrap, logoWrap, actions, reloadBtn);
         getShadow().appendChild(panel);
 
         const left = Math.max(8, Math.min(rect.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8));
@@ -888,6 +896,16 @@
         removeOwnFavicon();
         updateButton();
         updateColorBar();
+    }
+
+    // Löscht Emoji/Logo, die Vererbung und den URL-Merker und lädt die Seite neu,
+    // damit der Tab wieder komplett mit dem Original-Favicon der Seite startet.
+    function resetAndReload() {
+        clearState();
+        GM_setValue(PENDING_KEY, null);
+        removeOwnFavicon();
+        closePanel();
+        location.reload();
     }
 
     function createButton() {
@@ -968,6 +986,7 @@
 
         GM_registerMenuCommand('Favicon wählen', openPanel);
         GM_registerMenuCommand('Favicon zurücksetzen', resetFavicon);
+        GM_registerMenuCommand('Favicon zurücksetzen und Seite neu laden', resetAndReload);
     }
 
     loadTabId((id) => {
