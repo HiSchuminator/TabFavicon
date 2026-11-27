@@ -1,0 +1,69 @@
+FAVICON PRO TAB - VERSION 2 (BROWSER-ERWEITERUNG)
+Installationsanleitung
+=================================================
+
+Voraussetzung
+-------------
+Ein Chromium-Browser: Comet, Chrome, Edge, Brave, Opera oder Vivaldi.
+Tampermonkey wird NICHT benötigt.
+
+Schritt 1: Dateien bereitstellen
+--------------------------------
+Variante A (ZIP):
+  1. TabFavicon-Extension-v2.0.0.zip an einen festen Ort entpacken,
+     z. B. C:\PORTABLE\TabFavicon\v2-extension
+Variante B (Repo):
+  1. Repository https://github.com/HiSchuminator/TabFavicon herunterladen
+     (Code -> Download ZIP) und entpacken. Der benötigte Ordner heißt "v2-extension".
+
+Wichtig: Der Ordner muss dauerhaft dort liegen bleiben. Wird er verschoben oder
+gelöscht, funktioniert die Erweiterung nicht mehr.
+Im Ordner muss direkt die Datei "manifest.json" liegen.
+
+Schritt 2: Erweiterung laden
+----------------------------
+1. Erweiterungsseite öffnen:
+   Comet: comet://extensions   |   Chrome: chrome://extensions   |   Edge: edge://extensions
+2. Oben rechts den "Entwicklermodus" einschalten.
+3. "Entpackte Erweiterung laden" klicken.
+4. Den Ordner "v2-extension" (mit der manifest.json) auswählen.
+5. "Favicon pro Tab" erscheint in der Liste. Schalter muss eingeschaltet sein.
+6. Optional: Im Puzzle-Symbol der Browserleiste die Erweiterung anheften.
+
+Schritt 3: Testen
+-----------------
+1. Eine beliebige Webseite (http oder https) neu laden.
+2. Oben rechts erscheint ein runder Knopf. Alternativ das Erweiterungs-Symbol anklicken.
+3. Emoji wählen oder Logo hochladen. Das Icon im Tab ändert sich.
+
+Bedienung
+---------
+- Vererbung: Tabs, die aus einem Tab heraus geöffnet werden (Mittelklick, Strg + Klick,
+  target=_blank), erhalten dasselbe Icon. Abschalten: Rechtsklick auf das
+  Erweiterungs-Symbol -> Haken bei der Vererbung entfernen.
+- Zurücksetzen: im Fenster "Zurücksetzen" oder "Zurücksetzen und Seite neu laden".
+
+Wichtig, wenn Version 1 (Skript) installiert ist
+-------------------------------------------------
+Das Userscript in Tampermonkey deaktivieren, sonst erscheinen zwei Knöpfe.
+
+Update auf eine neue Version
+----------------------------
+1. Neue Dateien in denselben Ordner entpacken (alte überschreiben).
+2. In der Erweiterungsseite bei "Favicon pro Tab" auf das Aktualisieren-Symbol klicken.
+3. Offene Webseiten neu laden.
+
+Deinstallieren
+--------------
+Erweiterungsseite -> "Favicon pro Tab" -> "Entfernen".
+
+Hilfe bei Problemen
+-------------------
+- "Manifestdatei fehlt oder ist nicht lesbar": Es wurde der falsche Ordner gewählt.
+  Der gewählte Ordner muss direkt die manifest.json enthalten.
+- Kein Knopf sichtbar: Seite neu laden. Auf Browserseiten (chrome://, comet://),
+  im Web Store und auf file://-Seiten läuft die Erweiterung nicht.
+- Nach einem Browserneustart bleibt das Icon eines Tabs nur erhalten, wenn für dessen
+  URL (Adresse ohne Parameter) schon ein Icon gemerkt wurde.
+- Beim Start zeigt der Browser evtl. den Hinweis auf Erweiterungen im Entwicklermodus.
+  Er kann geschlossen werden.

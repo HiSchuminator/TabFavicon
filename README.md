@@ -15,5 +15,5 @@ Das Projekt gibt es in zwei unabhängigen Versionen. Beide lassen sich getrennt 
 
 ## Entwicklung
 - Änderungen an Version 1 nur in `v1-userscript/`, an Version 2 nur in `v2-extension/`.
-- Jede Version hat eine eigene README mit Installation, Funktionen und Versionshistorie.
+- Jede Version hat eine eigene README und eine INSTALLATION.txt (Schritt-für-Schritt) mit Installation, Funktionen und Versionshistorie.
 - Versionsnummern: Version 1 zählt 1.x, Version 2 zählt 2.x.

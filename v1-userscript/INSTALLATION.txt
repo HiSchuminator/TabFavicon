@@ -1,0 +1,52 @@
+FAVICON PRO TAB - VERSION 1 (USERSCRIPT)
+Installationsanleitung
+=========================================
+
+Voraussetzung
+-------------
+Ein Chromium-Browser (Chrome, Edge, Comet, Brave, Opera ...) oder Firefox und die
+Erweiterung "Tampermonkey" (oder Violentmonkey).
+
+Schritt 1: Tampermonkey installieren
+------------------------------------
+1. Chrome Web Store (bzw. Add-ons-Seite des Browsers) öffnen.
+2. Nach "Tampermonkey" suchen und installieren.
+
+Schritt 2: Benutzerskripte erlauben (wichtig bei Comet, Chrome und Edge)
+------------------------------------------------------------------------
+Neuere Chromium-Versionen blockieren Benutzerskripte, bis es erlaubt wird:
+1. Erweiterungsseite öffnen:
+   Comet: comet://extensions   |   Chrome: chrome://extensions   |   Edge: edge://extensions
+2. Bei Tampermonkey auf "Details" klicken.
+3. Den Schalter "Benutzerskripte zulassen" einschalten
+   (falls nicht vorhanden: oben rechts den "Entwicklermodus" einschalten).
+4. Tampermonkey darf auf allen Websites laufen (Websitezugriff: "Auf allen Websites").
+
+Schritt 3: Skript einfügen
+--------------------------
+1. Auf das Tampermonkey-Symbol klicken -> "Neues Skript erstellen".
+2. Den Beispieltext im Editor komplett löschen (Strg + A, Entf).
+3. Die Datei "favicon-pro-tab.user.js" mit dem Editor öffnen, alles kopieren
+   (Strg + A, Strg + C) und im Tampermonkey-Editor einfügen (Strg + V).
+4. Mit Strg + S speichern.
+
+Schritt 4: Testen
+-----------------
+1. Eine beliebige Webseite (http oder https) neu laden.
+2. Oben rechts erscheint ein runder Knopf. Anklicken, Emoji wählen oder Logo hochladen.
+3. Das Icon im Tab ändert sich.
+
+Zurücksetzen
+------------
+Im Fenster: "Zurücksetzen" oder "Zurücksetzen und Seite neu laden".
+Auch über das Tampermonkey-Menü auf der Seite möglich.
+
+Hilfe bei Problemen
+-------------------
+- Kein Knopf sichtbar: Schritt 2 prüfen (Benutzerskripte zulassen) und Seite neu laden.
+- Zwei Knöpfe sichtbar: Version 2 (Erweiterung) ist ebenfalls aktiv. Eine der beiden deaktivieren.
+- Auf Browserseiten (chrome://, comet://) und Seiten wie dem Web Store funktioniert es nicht.
+
+Update
+------
+Neue Skript-Datei im Tampermonkey-Editor einfügen (alten Inhalt vorher löschen) und speichern.
