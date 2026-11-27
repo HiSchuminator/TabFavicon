@@ -24,8 +24,11 @@ Schritt 2: Erweiterung laden
 ----------------------------
 1. Erweiterungsseite öffnen:
    Comet: comet://extensions   |   Chrome: chrome://extensions   |   Edge: edge://extensions
-2. Oben rechts den "Entwicklermodus" einschalten.
-3. "Entpackte Erweiterung laden" klicken.
+2. "Entwicklermodus" einschalten:
+   - Comet und Chrome: Schalter oben rechts auf der Seite.
+   - Microsoft Edge: Schalter in der LINKEN Seitenleiste der Seite (unten, "Entwicklermodus").
+     Falls die Seitenleiste fehlt: oben links auf das Menü-Symbol (drei Striche) klicken.
+3. "Entpackte Erweiterung laden" klicken (Edge: "Entpackt laden", erscheint erst nach Schritt 2).
 4. Den Ordner "v2-extension" (mit der manifest.json) auswählen.
 5. "Favicon pro Tab" erscheint in der Liste. Schalter muss eingeschaltet sein.
 6. Optional: Im Puzzle-Symbol der Browserleiste die Erweiterung anheften.
@@ -65,5 +68,8 @@ Hilfe bei Problemen
   im Web Store und auf file://-Seiten läuft die Erweiterung nicht.
 - Nach einem Browserneustart bleibt das Icon eines Tabs nur erhalten, wenn für dessen
   URL (Adresse ohne Parameter) schon ein Icon gemerkt wurde.
+- Edge: Zeigt die Seite edge://extensions keinen Entwicklermodus, dann in der linken
+  Seitenleiste suchen (nicht oben rechts). Ist der Schalter ausgegraut, sperrt eine
+  Firmenrichtlinie (Verwaltung) das Laden eigener Erweiterungen; dann bei der IT nachfragen.
 - Beim Start zeigt der Browser evtl. den Hinweis auf Erweiterungen im Entwicklermodus.
   Er kann geschlossen werden.

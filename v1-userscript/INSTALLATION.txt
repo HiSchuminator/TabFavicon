@@ -19,7 +19,8 @@ Neuere Chromium-Versionen blockieren Benutzerskripte, bis es erlaubt wird:
    Comet: comet://extensions   |   Chrome: chrome://extensions   |   Edge: edge://extensions
 2. Bei Tampermonkey auf "Details" klicken.
 3. Den Schalter "Benutzerskripte zulassen" einschalten
-   (falls nicht vorhanden: oben rechts den "Entwicklermodus" einschalten).
+   (falls nicht vorhanden: den "Entwicklermodus" einschalten - in Comet/Chrome oben rechts,
+   in Microsoft Edge in der linken Seitenleiste von edge://extensions).
 4. Tampermonkey darf auf allen Websites laufen (Websitezugriff: "Auf allen Websites").
 
 Schritt 3: Skript einfügen
