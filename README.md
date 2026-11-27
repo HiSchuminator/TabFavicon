@@ -40,6 +40,19 @@ Dieses Userscript gibt jedem Browser-Tab ein eigenes Favicon (Emoji oder eigenes
 - Zurücksetzen über das Tampermonkey-Menü stürzt nicht mehr ab.
 - Name ohne DEBUG, Version auf 1.9.1 gesetzt.
 
+## Neu in Version 1.7 (Datei favicon-pro-tab-v1.7.user.js)
+Diese Version baut auf dem Stand 1.6.9 (Pins, Logozeile, Vererbung) auf und ist eine eigene Datei. Die älteren Dateien bleiben unverändert erhalten.
+- Keine Endlosschleife mehr: Es gibt nur noch ein eigenes Favicon-Element, das nur bei echter Änderung geschrieben wird. Kein Flackern, weniger CPU-Last.
+- Das Tab behält sein Icon auch beim Wechsel auf eine andere Domain (über GM_getTab von Tampermonkey; Fallback: sessionStorage/window.name).
+- Läuft nur im Hauptfenster, nicht mehr in eingebetteten Frames (@noframes).
+- Hochgeladene Logos werden auf 64x64 Pixel verkleinert und mit korrektem Bildtyp gesetzt.
+- Emojis werden als PNG statt SVG gesetzt (zuverlässiger in Comet und anderen Chromium-Browsern).
+- Eingabefeld erkennt auch Flaggen und zusammengesetzte Emojis.
+- Parallele Tabs überschreiben sich beim Speichern nicht mehr; alte Einträge werden nach 30 Tagen (Tabs) bzw. 90 Tagen (URLs) gelöscht.
+- Vererbung per Mittelklick funktioniert auch bei Weiterleitungen.
+- Hinweis Comet: In den Erweiterungsdetails von Tampermonkey muss "Benutzerskripte zulassen" aktiviert sein.
+
 ## Versionshistorie
+- 1.7.0: Siehe oben (neue Datei favicon-pro-tab-v1.7.user.js, Basis 1.6.9)
 - 1.9.1: Fehlerbehebungen (siehe oben), Paket mit Anleitung
 - 1.9: Debug-Stand mit Vererbung, Fensterinfo und Standard-Startnummer
