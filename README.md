@@ -1,13 +1,12 @@
 # Favicon pro Tab (Version 1)
 
 ## Kurzbeschreibung
-Dieses Userscript gibt jedem Browser-Tab ein eigenes Favicon (Emoji oder eigenes Logo), damit Sie viele geöffnete Tabs schneller unterscheiden können. Neue Tabs starten automatisch mit 1️⃣, 2️⃣, 3️⃣ usw.
+Dieses Userscript gibt jedem Browser-Tab ein eigenes Favicon (Emoji oder eigenes Logo), damit Sie viele geöffnete Tabs schneller unterscheiden können. 
 
 ## Funktionen
 - Runder Knopf oben rechts auf jeder Webseite (verschiebbar per Ziehen)
 - Emoji als Favicon: aus 24 Vorschlägen wählen oder eigenes Emoji einfügen (Windows: Windows-Taste + Punkt)
 - Eigenes Logo als Favicon (PNG oder JPG hochladen)
-- Neue Tabs erhalten automatisch fortlaufend 1️⃣, 2️⃣, 3️⃣ ...
 - Optional: Icon an Links vererben, die aus diesem Tab in neuen Tabs geöffnet werden
 - Schmaler Farbbalken am oberen Seitenrand passend zum Emoji
 - Kleines Infofenster unten rechts zeigt kurz, was das Skript tut (schließbar)
