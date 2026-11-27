@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Favicon pro Tab",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Gibt jedem Browser-Tab ein eigenes Favicon (Emoji oder Logo) und eine Farbleiste. Neue Tabs können das Icon erben.",
   "minimum_chrome_version": "110",
   "permissions": ["storage", "unlimitedStorage", "contextMenus"],

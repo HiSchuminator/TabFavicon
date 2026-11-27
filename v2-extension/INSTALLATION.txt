@@ -31,12 +31,14 @@ Schritt 2: Erweiterung laden
 3. "Entpackte Erweiterung laden" klicken (Edge: "Entpackt laden", erscheint erst nach Schritt 2).
 4. Den Ordner "v2-extension" (mit der manifest.json) auswählen.
 5. "Favicon pro Tab" erscheint in der Liste. Schalter muss eingeschaltet sein.
-6. Optional: Im Puzzle-Symbol der Browserleiste die Erweiterung anheften.
+6. WICHTIG: Erweiterung in der Symbolleiste anheften. Puzzle-Symbol anklicken und bei
+   "Favicon pro Tab" die Stecknadel wählen. Das Smiley-Symbol öffnet später das Fenster.
 
 Schritt 3: Testen
 -----------------
 1. Eine beliebige Webseite (http oder https) neu laden.
-2. Oben rechts erscheint ein runder Knopf. Alternativ das Erweiterungs-Symbol anklicken.
+2. Das Smiley-Symbol in der Symbolleiste anklicken. Das Fenster klappt oben rechts auf.
+   (Einen Knopf direkt auf der Webseite gibt es ab Version 2.1.0 nicht mehr.)
 3. Emoji wählen oder Logo hochladen. Das Icon im Tab ändert sich.
 
 Bedienung
@@ -48,7 +50,8 @@ Bedienung
 
 Wichtig, wenn Version 1 (Skript) installiert ist
 -------------------------------------------------
-Das Userscript in Tampermonkey deaktivieren, sonst erscheinen zwei Knöpfe.
+Das Userscript in Tampermonkey deaktivieren, sonst gibt es zwei Favicon-Setzer und den
+Knopf des Skripts auf der Webseite.
 
 Update auf eine neue Version
 ----------------------------
@@ -64,7 +67,8 @@ Hilfe bei Problemen
 -------------------
 - "Manifestdatei fehlt oder ist nicht lesbar": Es wurde der falsche Ordner gewählt.
   Der gewählte Ordner muss direkt die manifest.json enthalten.
-- Kein Knopf sichtbar: Seite neu laden. Auf Browserseiten (chrome://, comet://),
+- Beim Klick auf das Symbol passiert nichts: Seite neu laden (Seiten, die vor der Installation
+  geöffnet waren, kennen die Erweiterung noch nicht). Auf Browserseiten (chrome://, comet://),
   im Web Store und auf file://-Seiten läuft die Erweiterung nicht.
 - Nach einem Browserneustart bleibt das Icon eines Tabs nur erhalten, wenn für dessen
   URL (Adresse ohne Parameter) schon ein Icon gemerkt wurde.

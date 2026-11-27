@@ -16,7 +16,6 @@
     const RECENT_KEY = 'recent';
     const PINNED_KEY = 'pinned';
     const PINNED_LOGOS_KEY = 'pinnedLogos';
-    const BUTTON_ID = 'tab-favicon-button';
     const PANEL_ID = 'tab-favicon-panel';
     const BAR_ID = 'tab-favicon-color-bar';
     const HOST_ID = 'tab-favicon-shadow-host';
@@ -40,7 +39,6 @@
     let observedHead = null;
     let refreshTimer = null;
     let heartbeat = null;
-    let dragState = null;
     let recentDragIndex = null;
     let pinnedDragIndex = null;
     let logoDragIndex = null;
@@ -240,7 +238,6 @@
         if (link.getAttribute('href') !== href) link.setAttribute('href', href);
         if (link.parentNode !== head) head.appendChild(link);
 
-        updateButton();
         updateColorBar();
     }
 
@@ -290,7 +287,6 @@
         heartbeat = setInterval(() => {
             if (!alive()) { clearInterval(heartbeat); return; }
             watchHead();
-            createButton();
             if (getCurrentFaviconHref()) enforceFavicon();
         }, 3000);
     }
@@ -410,7 +406,6 @@
     function resetFavicon() {
         clearState();
         restoreOriginalFavicons();
-        updateButton();
         updateColorBar();
     }
 
@@ -443,16 +438,6 @@
         } else {
             bar.style.display = 'none';
         }
-    }
-
-    function updateButton() {
-        const button = getShadow().getElementById(BUTTON_ID);
-        if (!button) return;
-        if (currentState.mode === 'emoji' && currentState.emoji) button.textContent = currentState.emoji;
-        else if (currentState.mode === 'image' && currentState.imageData) button.textContent = '🖼️';
-        else button.textContent = '🙂';
-        button.title = currentState.mode === 'image' ? `Logo-Favicon: ${currentState.imageName || 'Bild'}` : currentState.emoji ? `Favicon-Emoji: ${currentState.emoji}` : 'Favicon wählen';
-        button.style.background = currentState.color || 'rgba(32,32,32,0.82)';
     }
 
     /* ---------- Anwenden ---------- */
@@ -490,8 +475,7 @@
         const panel = getShadow().getElementById(PANEL_ID);
         if (!panel) return;
         const path = event.composedPath ? event.composedPath() : [];
-        const button = getShadow().getElementById(BUTTON_ID);
-        if (path.includes(panel) || (button && path.includes(button))) return;
+        if (path.includes(panel)) return;
         closePanel();
     }
 
@@ -653,8 +637,6 @@
     async function openPanel() {
         await loadLists();
         closePanel();
-        const button = getShadow().getElementById(BUTTON_ID);
-        const rect = button ? button.getBoundingClientRect() : { right: window.innerWidth - 12, bottom: 40 };
         const panel = document.createElement('div');
         panel.id = PANEL_ID;
         panel.style.cssText = 'position:fixed;z-index:2147483647;width:340px;max-height:82vh;overflow:auto;background:#1f1f1f;color:#fff;border:1px solid #444;border-radius:10px;padding:10px;box-shadow:0 10px 25px rgba(0,0,0,0.35);font:13px Arial,sans-serif;';
@@ -667,7 +649,7 @@
         title.style.cssText = 'font-weight:bold;padding:4px 2px 10px 2px;';
 
         const info = document.createElement('div');
-        info.textContent = 'Tabs, die aus diesem Tab heraus geöffnet werden (z. B. Mittelklick), erben Icon oder Logo automatisch. Abschaltbar per Rechtsklick auf das Erweiterungs-Symbol.';
+        info.textContent = 'Tabs, die aus diesem Tab heraus geöffnet werden (z. B. Mittelklick), erben Icon oder Logo automatisch. Abschaltbar per Rechtsklick auf das Erweiterungs-Symbol in der Symbolleiste.';
         info.style.cssText = 'color:#d0d0d0;line-height:1.4;padding:0 2px 8px 2px;';
 
         const input = document.createElement('input');
@@ -759,10 +741,9 @@
         panel.append(topLine, title, info, input, uploadLabel, pinLogoBtn, pinnedWrap, recentWrap, logoWrap, actions, reloadBtn);
         getShadow().appendChild(panel);
 
-        const left = Math.max(8, Math.min(rect.right - panel.offsetWidth, window.innerWidth - panel.offsetWidth - 8));
-        const top = Math.max(8, Math.min(rect.bottom + 8, window.innerHeight - panel.offsetHeight - 8));
-        panel.style.left = `${left}px`;
-        panel.style.top = `${top}px`;
+        // Oben rechts, direkt unter dem Erweiterungs-Symbol der Symbolleiste.
+        panel.style.right = '12px';
+        panel.style.top = '8px';
 
         setTimeout(() => {
             input.focus();
@@ -771,71 +752,12 @@
         }, 0);
     }
 
-    function createButton() {
-        if (getShadow().getElementById(BUTTON_ID)) return;
-        const button = document.createElement('button');
-        button.id = BUTTON_ID;
-        button.type = 'button';
-        button.setAttribute('aria-label', 'Favicon auswählen');
-        button.style.cssText = 'position:fixed;top:12px;right:12px;left:auto;bottom:auto;width:28px;height:28px;z-index:2147483647;border-radius:50%;border:1px solid rgba(255,255,255,0.2);background:rgba(32,32,32,0.82);color:#fff;font-size:16px;line-height:1;cursor:grab;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.28);backdrop-filter:blur(4px);padding:0;user-select:none;touch-action:none;';
-
-        button.addEventListener('pointerdown', (event) => {
-            const rect = button.getBoundingClientRect();
-            dragState = {
-                pointerId: event.pointerId,
-                startX: event.clientX,
-                startY: event.clientY,
-                moved: false,
-                rect,
-                offsetX: event.clientX - rect.left,
-                offsetY: event.clientY - rect.top
-            };
-            button.setPointerCapture(event.pointerId);
-            button.style.cursor = 'grabbing';
-        });
-
-        button.addEventListener('pointermove', (event) => {
-            if (!dragState || event.pointerId !== dragState.pointerId) return;
-            const dx = Math.abs(event.clientX - dragState.startX);
-            const dy = Math.abs(event.clientY - dragState.startY);
-            if (dx > 3 || dy > 3) dragState.moved = true;
-            if (!dragState.moved) return;
-            const left = Math.min(window.innerWidth - dragState.rect.width - 4, Math.max(4, event.clientX - dragState.offsetX));
-            const top = Math.min(window.innerHeight - dragState.rect.height - 4, Math.max(4, event.clientY - dragState.offsetY));
-            button.style.left = `${left}px`;
-            button.style.top = `${top}px`;
-            button.style.right = 'auto';
-            button.style.bottom = 'auto';
-        });
-
-        button.addEventListener('pointerup', (event) => {
-            if (!dragState || event.pointerId !== dragState.pointerId) return;
-            const wasDrag = dragState.moved;
-            try { button.releasePointerCapture(event.pointerId); } catch (e) {}
-            button.style.cursor = 'grab';
-            dragState = null;
-            event.preventDefault();
-            event.stopPropagation();
-            if (wasDrag) return;
-            togglePanel();
-        });
-
-        button.addEventListener('pointercancel', (event) => {
-            if (dragState && event.pointerId === dragState.pointerId) dragState = null;
-            button.style.cursor = 'grab';
-        });
-
-        getShadow().appendChild(button);
-        updateButton();
-    }
-
     /* ---------- Start ---------- */
 
     function init() {
         if (initialized) return;
         initialized = true;
-        createButton();
-        if (getCurrentFaviconHref()) enforceFavicon(); else { updateButton(); updateColorBar(); }
+        if (getCurrentFaviconHref()) enforceFavicon(); else updateColorBar();
         watchHead();
         startHeartbeat();
 
@@ -862,7 +784,6 @@
             enforceFavicon();
         } else {
             restoreOriginalFavicons();
-            updateButton();
             updateColorBar();
         }
     }
