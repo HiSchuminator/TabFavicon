@@ -3,7 +3,7 @@
 Manifest-V3-Erweiterung für Chromium-Browser (Chrome, Edge, Comet, Brave, Opera ...). Portiert aus dem Userscript (Version 1, Stand 1.7.2).
 
 ## Installation (ohne Store)
-1. Ordner `v2-extension` auf den Rechner laden (Repo klonen oder als ZIP herunterladen und entpacken).
+1. ZIP von der [Release-Seite](https://github.com/HiSchuminator/TabFavicon/releases/latest) herunterladen und an einen festen Ort entpacken (alternativ das Repo klonen und den Ordner `v2-extension` verwenden).
 2. Erweiterungsseite öffnen: `chrome://extensions` (Comet: `comet://extensions`, Edge: `edge://extensions`).
 3. **Entwicklermodus** einschalten.
 4. **Entpackte Erweiterung laden** wählen und den Ordner `v2-extension` (mit der `manifest.json`) auswählen.

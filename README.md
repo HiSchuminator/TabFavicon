@@ -9,6 +9,8 @@ Das Projekt gibt es in zwei unabhängigen Versionen. Beide lassen sich getrennt 
 | **Version 1** | [`v1-userscript/`](v1-userscript/) | Userscript für Tampermonkey (oder Violentmonkey) | 1.7.2 |
 | **Version 2** | [`v2-extension/`](v2-extension/) | Browser-Erweiterung (Manifest V3) für Chrome, Edge, Comet und andere Chromium-Browser | 2.0.0 |
 
+**Download Version 2 (ZIP):** [Releases](https://github.com/HiSchuminator/TabFavicon/releases/latest)
+
 ## Welche Version?
 - **Version 1** reicht, wenn Tampermonkey ohnehin installiert ist. Einfach per Kopieren und Einfügen.
 - **Version 2** braucht keinen Skript-Manager, vererbt das Icon zuverlässig an neu geöffnete Tabs (über `openerTabId` statt Mittelklick-Erkennung) und räumt ihren Speicher selbst auf.
