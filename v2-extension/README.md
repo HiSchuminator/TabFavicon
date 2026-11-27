@@ -35,4 +35,5 @@ Hinweis: Wenn das Userscript aus Version 1 noch aktiv ist, in Tampermonkey deakt
 - Die Erweiterung ist noch nicht im Chrome Web Store veröffentlicht.
 
 ## Versionshistorie
+- 2.0.1: Icon wird nach Tab-Aktivierung, Seitenwechsel und Laden der Seite aktiv neu gesetzt, Kontrolle alle 3 Sekunden (gegen zurückspringendes Original-Icon in Comet)
 - 2.0.0: Erste Version als Erweiterung

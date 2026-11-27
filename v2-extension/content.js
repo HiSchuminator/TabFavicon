@@ -244,6 +244,18 @@
         updateColorBar();
     }
 
+    // Entfernt das eigene Icon-Element und legt es neu an. Das zwingt den Browser, die Favicon-Kandidaten
+    // der Seite neu auszuwerten (hilft, wenn die Tab-Leiste zwischenzeitlich das Original-Icon zeigt).
+    let lastForce = 0;
+    function forceRefresh() {
+        if (!getCurrentFaviconHref()) return;
+        const now = Date.now();
+        if (now - lastForce < 1500) return;
+        lastForce = now;
+        document.querySelectorAll('link[data-custom-favicon="1"]').forEach((link) => link.remove());
+        enforceFavicon();
+    }
+
     function scheduleEnforce() {
         if (!getCurrentFaviconHref()) return;
         clearTimeout(refreshTimer);
@@ -280,7 +292,7 @@
             watchHead();
             createButton();
             if (getCurrentFaviconHref()) enforceFavicon();
-        }, 10000);
+        }, 3000);
     }
 
     /* ---------- Listen (Emoji / Logos) ---------- */
@@ -826,6 +838,19 @@
         if (getCurrentFaviconHref()) enforceFavicon(); else { updateButton(); updateColorBar(); }
         watchHead();
         startHeartbeat();
+
+        // Ereignisse, nach denen Browser oder Seite das Favicon gern zurücksetzen.
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') forceRefresh();
+        });
+        window.addEventListener('pageshow', forceRefresh);
+        window.addEventListener('popstate', () => setTimeout(forceRefresh, 300));
+        window.addEventListener('hashchange', () => setTimeout(forceRefresh, 300));
+        if (document.readyState === 'complete') {
+            setTimeout(forceRefresh, 1000);
+        } else {
+            window.addEventListener('load', () => setTimeout(forceRefresh, 1000), { once: true });
+        }
     }
 
     function onStorageChanged(changes, area) {

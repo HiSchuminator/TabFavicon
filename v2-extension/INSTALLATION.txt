@@ -10,7 +10,7 @@ Tampermonkey wird NICHT benötigt.
 Schritt 1: Dateien bereitstellen
 --------------------------------
 Variante A (ZIP):
-  1. TabFavicon-Extension-v2.0.0.zip an einen festen Ort entpacken,
+  1. TabFavicon-Extension-v2.x.x.zip (aktuelle Version von der Release-Seite) an einen festen Ort entpacken,
      z. B. C:\PORTABLE\TabFavicon\v2-extension
 Variante B (Repo):
   1. Repository https://github.com/HiSchuminator/TabFavicon herunterladen
